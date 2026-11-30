@@ -1,0 +1,9 @@
+# Keep LF line endings in the repository and working copies (matches .editorconfig)
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.cpuprofile binary
+*.heapprofile binary
+*.docx binary
