@@ -1,0 +1,118 @@
+@import url("~/assets/css/media.css");
+
+.container {
+	display: grid;
+	grid-template-columns: 48px auto;
+	gap: 20px;
+	width: 100%;
+	padding: 10px 19px 10px 12px;
+}
+
+.container:focus {
+	background-color: var(--color-background);
+}
+
+.message-container {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	gap: 7px;
+	justify-content: center;
+	padding: 2.5px 0;
+}
+
+.name {
+	max-width: 160px;
+	color: var(--color-text-300);
+}
+
+.date {
+	flex-shrink: 0;
+	padding-top: 4px;
+	font-size: var(--font-size-50);
+}
+
+.name,
+.message {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.date,
+.message {
+	color: var(--color-text-200);
+}
+
+.message {
+	width: 142px;
+	margin: 0;
+	text-overflow: ellipsis;
+}
+
+.your-message {
+	color: var(--color-text-300);
+}
+
+.text-container {
+	display: flex;
+	width: 100%;
+}
+
+.message-container,
+.message {
+	line-height: 16px;
+}
+
+.current {
+	background-color: var(--color-background);
+}
+
+.date-and-counter-container {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: space-between;
+}
+
+.counter {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 5px;
+	font-size: var(--font-size-50);
+	line-height: 0;
+	color: var(--main-white);
+	background-color: var(--main-orange);
+	border-radius: 12px;
+}
+
+.avatar {
+	position: relative;
+}
+
+.premium {
+	border: 2px solid var(--color-premium);
+}
+
+.premium-icon {
+	position: absolute;
+	right: -10%;
+	bottom: -5%;
+	width: 24px;
+	aspect-ratio: 1;
+}
+
+@media screen and (--medium-screen) {
+	.reducible .text-container {
+		display: none;
+	}
+}
+
+@media (--hover-active) {
+	.container:hover {
+		background-color: var(--color-background);
+	}
+}

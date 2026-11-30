@@ -1,0 +1,96 @@
+@import url("~/assets/css/media.css");
+
+.content {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	height: 100%;
+	padding: 12px 12px 26px;
+}
+
+.image-container {
+	position: relative;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16/9;
+	margin-bottom: 10px;
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+.source-container {
+	position: absolute;
+	top: -1px;
+	right: 25px;
+	z-index: var(--z-index-low);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 103px;
+	height: 61px;
+	padding: 18px 20px;
+	background-color: var(--main-white);
+	border-radius: 0 0 12px 12px;
+}
+
+.title {
+	display: -webkit-box;
+	flex-grow: 1;
+	margin: 0;
+	overflow: hidden;
+	font-size: var(--font-size-300);
+	font-weight: 500;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.info-container {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	gap: 24px;
+}
+
+.progress {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.progress-info {
+	margin: 0;
+	font-weight: 500;
+	color: #9a9fa5;
+}
+
+.compare-progress-button {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	width: 30px;
+	height: 30px;
+	min-height: unset;
+	padding: 0 10px 0 5px;
+	overflow: hidden;
+	font-size: var(--font-size-200);
+	color: var(--main-white);
+	background-image: linear-gradient(#febe30, var(--main-orange));
+	border: unset;
+}
+
+@media (--hover-active) {
+	.compare-progress-button:hover,
+	.compare-progress-button:focus {
+		width: 100px;
+	}
+}
+
+@media screen and (--large-screen) {
+	.compare-progress-button {
+		width: 100px;
+	}
+}

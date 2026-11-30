@@ -1,0 +1,28 @@
+@import url("~/assets/css/media.css");
+
+.list {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 15px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+@media screen and (width <= 1440px) {
+	.list {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media screen and (width <= 875) {
+	.list {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media screen and (width <= 580) {
+	.list {
+		grid-template-columns: 1fr;
+	}
+}

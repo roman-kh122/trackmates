@@ -1,0 +1,50 @@
+{
+	"name": "@trackmates/frontend",
+	"private": true,
+	"version": "1.68.3",
+	"type": "module",
+	"engines": {
+		"node": ">=22.x.x",
+		"npm": ">=10.x.x"
+	},
+	"scripts": {
+		"lint:css": "npx stylelint \"src/**/*.css\"",
+		"lint:js": "npx eslint . --max-warnings=0",
+		"lint:type": "npx tsc --noEmit",
+		"lint": "concurrently \"npm:lint:*\"",
+		"start:dev": "vite",
+		"build": "tsc -p tsconfig.build.json && vite build",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"@hookform/resolvers": "7.0.10",
+		"@reduxjs/toolkit": "2.16.0",
+		"@stripe/react-stripe-js": "7.1.0",
+		"@stripe/stripe-js": "10.4.0",
+		"@trackmates/shared": "*",
+		"clsx": "2.1.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-hook-form": "7.92.0",
+		"react-redux": "9.3.1",
+		"react-router-dom": "7.18.7",
+		"react-table": "7.8.0",
+		"react-toastify": "11.2.0",
+		"socket.io-client": "4.8.4"
+	},
+	"devDependencies": {
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@types/react-table": "7.7.20",
+		"@vitejs/plugin-react": "6.3.0",
+		"browserslist": "4.29.6",
+		"eslint-plugin-jsx-a11y": "6.10.2",
+		"eslint-plugin-react": "7.37.5",
+		"eslint-plugin-react-hooks": "7.1.1",
+		"lightningcss": "1.33.0",
+		"react-intersection-observer": "11.0.1",
+		"vite": "8.4.0",
+		"vite-plugin-pwa": "2.0.0",
+		"vite-plugin-svgr": "5.2.0"
+	}
+}

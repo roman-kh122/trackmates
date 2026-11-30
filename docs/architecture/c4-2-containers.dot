@@ -1,0 +1,45 @@
+digraph G {
+  graph [rankdir=TB, fontname="Arial", fontsize=18, labelloc=t, label=<<b>TrackMates — Containers (C4, level 2) with metrics / logs / traces collection points</b>>, pad=0.4, nodesep=0.7, ranksep=0.9, splines=spline];
+  node [fontname="Arial", fontsize=12, margin="0.25,0.15", width=2.6];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.8];
+  user [label=<<b>Learner</b><br/><font point-size="10">[Person]</font><br/><br/>Learner using a browser<br/>(desktop or PWA)>, shape=box, style="rounded,filled", fillcolor="#08427B", color="#08427B", fontcolor="white"];
+  subgraph cluster_trackmates {
+    label=<<b>TrackMates [Software System]</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    spa [label=<<b>Web Application</b><br/><font point-size="10">[Container: React 19, Redux, Vite (PWA)]</font><br/><br/>UI: courses, activities, friends,<br/>chats, notifications, subscription>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+    api [label=<<b>API Application</b><br/><font point-size="10">[Container: Node.js, Fastify 5, Socket.IO]</font><br/><br/>REST API /api/v1, WebSocket events,<br/>business logic, auth (JWT), file uploads<br/>★ pino JSON logs (request id, trace id)<br/>★ OpenTelemetry tracing<br/>★ GET /metrics (prom-client)<br/>★ GET /health (runtime stats)>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+    db [label=<<b>Database</b><br/><font point-size="10">[Container: Database: PostgreSQL 18]</font><br/><br/>Users, courses, progress,<br/>friends, chats, notifications>, shape=cylinder, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+    files [label=<<b>File storage</b><br/><font point-size="10">[Container: Local disk / volume]</font><br/><br/>Uploaded avatars,<br/>served at /uploads>, shape=folder, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+  }
+  subgraph cluster_observability {
+    label=<<b>Observability stack [docker compose]</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    jaeger [label=<<b>Jaeger</b><br/><font point-size="10">[Container: Jaeger 2 (OTLP receiver)]</font><br/><br/>Collects and stores traces,<br/>UI for trace search>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    prometheus [label=<<b>Prometheus</b><br/><font point-size="10">[Container: Prometheus 3]</font><br/><br/>Scrapes /metrics every 5 s,<br/>time series storage>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    grafana [label=<<b>Grafana</b><br/><font point-size="10">[Container: Grafana 13]</font><br/><br/>Dashboard: RPS, latency p50/p95/p99,<br/>errors, CPU, memory, event loop,<br/>GC, DB queries, pool, WebSockets>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    logs [label=<<b>Logs</b><br/><font point-size="10">[Container: pino JSON]</font><br/><br/>stdout / LOG_FILE,<br/>one record per request>, shape=note, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+  }
+  external [label=<<b>External services</b><br/><font point-size="10">[External System]</font><br/><br/>edX, Udemy, OpenAI,<br/>Stripe, SMTP>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  operator [label=<<b>Developer / Operator</b><br/><font point-size="10">[Person]</font><br/><br/>Dashboards, traces, logs>, shape=box, style="rounded,filled", fillcolor="#08427B", color="#08427B", fontcolor="white"];
+  user -> spa [label=<Uses<br/><font point-size="9">[HTTPS]</font>>, color="#707070", fontcolor="#404040"];
+  spa -> api [label=<API calls, real-time events<br/><font point-size="9">[HTTPS/JSON, WebSocket]</font>>, color="#707070", fontcolor="#404040"];
+  api -> db [label=<Reads / writes<br/><font point-size="9">[SQL (knex, objection, pg)]</font>>, color="#707070", fontcolor="#404040"];
+  api -> files [label=<Stores avatars<br/><font point-size="9">[fs]</font>>, color="#707070", fontcolor="#404040"];
+  api -> external [label=<Calls<br/><font point-size="9">[HTTPS (traceparent)]</font>>, color="#707070", fontcolor="#404040"];
+  api -> jaeger [label=<① Traces: HTTP, Fastify hooks, SQL, outgoing HTTP<br/><font point-size="9">[OTLP/HTTP :4318]</font>>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  prometheus -> api [label=<② Scrapes metrics<br/><font point-size="9">[HTTP GET /metrics]</font>>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  api -> logs [label=<③ Structured logs with trace_id<br/><font point-size="9">[pino]</font>>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  grafana -> prometheus [label=<PromQL<br/><font point-size="9">[HTTP]</font>>, color="#707070", fontcolor="#404040"];
+  grafana -> jaeger [label=<Trace search<br/><font point-size="9">[HTTP]</font>>, color="#707070", fontcolor="#404040"];
+  operator -> grafana [label=<Monitors<br/><font point-size="9">[HTTPS]</font>>, color="#707070", fontcolor="#404040"];
+  operator -> jaeger [label=<Analyzes traces<br/><font point-size="9">[HTTPS]</font>>, color="#707070", fontcolor="#404040"];
+  subgraph cluster_legend {
+    label=<<b>Legend</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    legend [shape=plaintext, label=<<table border="0" cellspacing="4">
+			<tr><td bgcolor="#08427B"><font color="white"> Person </font></td>
+					<td bgcolor="#1168BD"><font color="white"> System / container </font></td>
+					<td bgcolor="#85BBF0"> Component </td>
+					<td bgcolor="#999999"><font color="white"> External system </font></td>
+					<td bgcolor="#2F9E44"><font color="white"> Observability </font></td></tr>
+			<tr><td colspan="5"><font color="#E8590C">- - - &gt; telemetry: logs, metrics, traces (collection points)</font></td></tr>
+		</table>>];
+  }
+}

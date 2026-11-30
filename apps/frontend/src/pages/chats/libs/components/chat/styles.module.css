@@ -1,0 +1,85 @@
+.container {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+}
+
+.nav-container {
+	display: flex;
+	gap: 21px;
+	align-items: center;
+	width: 100%;
+	height: 69px;
+	padding: 0 23px;
+	font-weight: bold;
+	color: var(--color-text-300);
+	background-color: var(--color-menu);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.user-container {
+	display: flex;
+	gap: 15px;
+	align-items: center;
+}
+
+.chat-container {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column-reverse;
+	gap: 15px;
+	max-height: 100%;
+	padding: 10px 20px;
+	margin: 0;
+	overflow: auto;
+	overflow-x: hidden;
+	list-style: none;
+}
+
+.message-container {
+	display: grid;
+	align-items: center;
+	width: 100%;
+	padding: 20px;
+}
+
+.loader {
+	margin: 10px auto;
+}
+
+.full-name {
+	font-weight: 700;
+	color: var(--main-white);
+}
+
+.back-button {
+	width: 24px;
+	height: 24px;
+	min-height: unset;
+	padding: 0;
+	color: var(--color-text-400);
+	background-color: #e0e0e0;
+	border: none;
+}
+
+.back-button-icon {
+	width: 8px;
+	margin-right: 1px;
+}
+
+.image-container {
+	position: relative;
+}
+
+.premium {
+	border: 2px solid var(--color-premium);
+}
+
+.premium-icon {
+	position: absolute;
+	right: -10%;
+	bottom: -5%;
+	width: 24px;
+	aspect-ratio: 1;
+}

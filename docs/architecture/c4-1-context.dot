@@ -1,0 +1,31 @@
+digraph G {
+  graph [rankdir=TB, fontname="Arial", fontsize=18, labelloc=t, label=<<b>TrackMates — System Context (C4, level 1)</b>>, pad=0.4, nodesep=0.7, ranksep=0.9, splines=spline];
+  node [fontname="Arial", fontsize=12, margin="0.25,0.15", width=2.6];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.8];
+  user [label=<<b>Learner</b><br/><font point-size="10">[Person]</font><br/><br/>Tracks progress of own courses,<br/>follows friends, chats>, shape=box, style="rounded,filled", fillcolor="#08427B", color="#08427B", fontcolor="white"];
+  operator [label=<<b>Developer / Operator</b><br/><font point-size="10">[Person]</font><br/><br/>Monitors the system:<br/>dashboards, traces, logs>, shape=box, style="rounded,filled", fillcolor="#08427B", color="#08427B", fontcolor="white"];
+  trackmates [label=<<b>TrackMates</b><br/><font point-size="10">[Software System]</font><br/><br/>Course progress tracking with friends:<br/>activities feed, chats, notifications,<br/>premium subscription>, shape=box, style="rounded,filled", fillcolor="#1168BD", color="#1168BD", fontcolor="white"];
+  vendors [label=<<b>edX / Udemy APIs</b><br/><font point-size="10">[External System]</font><br/><br/>Course catalogs and<br/>course sections>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  openai [label=<<b>OpenAI API</b><br/><font point-size="10">[External System]</font><br/><br/>Course recommendations>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  stripe [label=<<b>Stripe</b><br/><font point-size="10">[External System]</font><br/><br/>Premium subscription payments>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  smtp [label=<<b>SMTP server</b><br/><font point-size="10">[External System]</font><br/><br/>Password reset emails>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  observability [label=<<b>Observability stack</b><br/><font point-size="10">[Software System]</font><br/><br/>Jaeger (traces), Prometheus (metrics),<br/>Grafana (dashboards), JSON logs>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+  user -> trackmates [label=<Uses<br/><font point-size="9">[HTTPS, WebSocket]</font>>, color="#707070", fontcolor="#404040"];
+  trackmates -> vendors [label=<Searches courses<br/><font point-size="9">[HTTPS/JSON]</font>>, color="#707070", fontcolor="#404040"];
+  trackmates -> openai [label=<Gets recommendations<br/><font point-size="9">[HTTPS/JSON]</font>>, color="#707070", fontcolor="#404040"];
+  trackmates -> stripe [label=<Creates payment intents<br/><font point-size="9">[HTTPS/JSON]</font>>, color="#707070", fontcolor="#404040"];
+  trackmates -> smtp [label=<Sends emails<br/><font point-size="9">[SMTP]</font>>, color="#707070", fontcolor="#404040"];
+  trackmates -> observability [label=<Traces, metrics, logs<br/><font point-size="9">[OTLP, Prometheus, JSON]</font>>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  operator -> observability [label=<Analyzes performance<br/><font point-size="9">[HTTPS]</font>>, color="#707070", fontcolor="#404040"];
+  subgraph cluster_legend {
+    label=<<b>Legend</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    legend [shape=plaintext, label=<<table border="0" cellspacing="4">
+			<tr><td bgcolor="#08427B"><font color="white"> Person </font></td>
+					<td bgcolor="#1168BD"><font color="white"> System / container </font></td>
+					<td bgcolor="#85BBF0"> Component </td>
+					<td bgcolor="#999999"><font color="white"> External system </font></td>
+					<td bgcolor="#2F9E44"><font color="white"> Observability </font></td></tr>
+			<tr><td colspan="5"><font color="#E8590C">- - - &gt; telemetry: logs, metrics, traces (collection points)</font></td></tr>
+		</table>>];
+  }
+}

@@ -1,0 +1,85 @@
+{
+	"name": "trackmates",
+	"version": "1.86.1",
+	"type": "module",
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"engines": {
+		"node": ">=22.x.x",
+		"npm": ">=10.x.x"
+	},
+	"scripts": {
+		"_prettier": "prettier \"**/*.{js,ts,tsx,json,md,css,html}\"",
+		"git:hook:precommit": "lint-staged --cwd .",
+		"git:hook:commit": "npx @commitlint/cli --edit",
+		"build:shared": "npm run build -w packages/shared",
+		"build:frontend": "npm run build -w apps/frontend",
+		"build:backend": "npm run build -w apps/backend",
+		"build": "npm run build:shared && npm run build:backend && npm run build:frontend && npm run prepare-build",
+		"prepare-build": "sh ./prepare-build.sh",
+		"lint:editor": "node scripts/check-editorconfig.js",
+		"lint:fs": "ls-lint",
+		"lint:type": "npx tsc --noEmit",
+		"lint:js": "npx eslint . --max-warnings=0 --no-warn-ignored",
+		"lint:format": "npm run _prettier -- --check",
+		"lint:trash": "knip",
+		"format": "npm run _prettier -- --write",
+		"lint": "concurrently \"npm:lint:*\" && npm run lint --workspaces",
+		"ci:prepare": "simple-git-hooks",
+		"prestart": "npm install --include=dev && npm run build",
+		"start": "cd apps/build/backend && npm run start",
+		"test": "npm run test --workspaces --if-present",
+		"test:coverage": "npm run test:coverage --workspaces --if-present",
+		"analyze:sonar": "eslint -c eslint.sonar.config.js --no-inline-config apps/backend/src apps/backend/scripts apps/frontend/src packages/shared/src",
+		"docs:diagrams": "node scripts/render-diagrams.js"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "21.3.0",
+		"@commitlint/config-conventional": "21.3.0",
+		"@commitlint/types": "21.3.0",
+		"@emnapi/core": "1.11.3",
+		"@emnapi/runtime": "1.11.3",
+		"@eslint/js": "9.39.5",
+		"@hpcc-js/wasm-graphviz": "1.30.0",
+		"@ls-lint/ls-lint": "2.3.2",
+		"@resvg/resvg-js": "2.6.2",
+		"@stylistic/eslint-plugin": "6.0.1",
+		"@types/eslint": "9.6.1",
+		"@typescript-eslint/eslint-plugin": "8.74.0",
+		"@typescript-eslint/parser": "8.74.0",
+		"@vitest/coverage-v8": "4.1.12",
+		"concurrently": "10.0.7",
+		"danger": "14.1.0",
+		"editorconfig": "4.0.2",
+		"eslint": "9.39.5",
+		"eslint-import-resolver-typescript": "4.4.5",
+		"eslint-plugin-import": "2.32.0",
+		"eslint-plugin-jsdoc": "65.6.2",
+		"eslint-plugin-perfectionist": "5.14.0",
+		"eslint-plugin-require-explicit-generics": "1.0.0",
+		"eslint-plugin-sonarjs": "4.2.3",
+		"eslint-plugin-unicorn": "65.0.1",
+		"globals": "17.14.0",
+		"knip": "6.49.0",
+		"lint-staged": "17.6.3",
+		"prettier": "3.10.1",
+		"simple-git-hooks": "2.14.0",
+		"stylelint": "17.16.0",
+		"stylelint-config-recess-order": "7.10.2",
+		"stylelint-config-standard": "40.0.0",
+		"tsc-alias": "1.9.12",
+		"typescript": "6.0.3",
+		"vitest": "4.1.12"
+	},
+	"simple-git-hooks": {
+		"pre-commit": "npm run lint:type && npm run git:hook:precommit",
+		"commit-msg": "npm run git:hook:commit"
+	},
+	"overrides": {
+		"react-table": {
+			"react": "19.3.1"
+		}
+	}
+}

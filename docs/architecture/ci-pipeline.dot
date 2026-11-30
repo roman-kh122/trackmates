@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=LR, fontname="Arial", fontsize=18, labelloc=t, label=<<b>CI pipeline (GitHub Actions) — build, tests, code analysis, vulnerability scan</b>>, pad=0.4, nodesep=0.7, ranksep=0.9, splines=spline];
+  node [fontname="Arial", fontsize=12, margin="0.25,0.15", width=2.6];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.8];
+  dev [label=<<b>Developer</b><br/><font point-size="10">[Person]</font><br/><br/>push / pull request to main>, shape=box, style="rounded,filled", fillcolor="#08427B", color="#08427B", fontcolor="white"];
+  subgraph cluster_gha {
+    label=<<b>GitHub Actions: .github/workflows/ci.yml</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    build [label=<<b>1. Build and test</b><br/><font point-size="10">[Job]</font><br/><br/>npm ci, .editorconfig check,<br/>build shared/backend/frontend,<br/>Vitest + coverage (lcov),<br/>migrations on PostgreSQL service,<br/>smoke test /health, /metrics>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+    lint [label=<<b>Lint</b><br/><font point-size="10">[Job]</font><br/><br/>ESLint, TypeScript, Stylelint,<br/>knip (non-blocking)>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+    sonar [label=<<b>2. SonarQube Cloud</b><br/><font point-size="10">[Job]</font><br/><br/>Static analysis + coverage<br/>(bugs, vulnerabilities,<br/>code smells, duplications)>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+    trivy [label=<<b>3. Trivy</b><br/><font point-size="10">[Job]</font><br/><br/>fs scan: dependencies, secrets,<br/>misconfig (Dockerfile, compose);<br/>image scan; fails on fixable CRITICAL>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+  }
+  sonarcloud [label=<<b>SonarQube Cloud</b><br/><font point-size="10">[External System]</font><br/><br/>Quality gate, issues, coverage>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  security [label=<<b>GitHub Security / Artifacts</b><br/><font point-size="10">[External System]</font><br/><br/>Code scanning alerts (SARIF),<br/>artifacts, job summary>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  dev -> build [label=<triggers>, color="#707070", fontcolor="#404040"];
+  dev -> lint [label=<triggers>, color="#707070", fontcolor="#404040"];
+  build -> sonar [label=<coverage artifact>, color="#707070", fontcolor="#404040"];
+  build -> trivy [label=<on success>, color="#707070", fontcolor="#404040"];
+  sonar -> sonarcloud [label=<analysis<br/><font point-size="9">[SONAR_TOKEN]</font>>, color="#707070", fontcolor="#404040"];
+  trivy -> security [label=<reports<br/><font point-size="9">[SARIF, table]</font>>, color="#707070", fontcolor="#404040"];
+  subgraph cluster_legend {
+    label=<<b>Legend</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    legend [shape=plaintext, label=<<table border="0" cellspacing="4">
+			<tr><td bgcolor="#08427B"><font color="white"> Person </font></td>
+					<td bgcolor="#1168BD"><font color="white"> System / container </font></td>
+					<td bgcolor="#85BBF0"> Component </td>
+					<td bgcolor="#999999"><font color="white"> External system </font></td>
+					<td bgcolor="#2F9E44"><font color="white"> Observability </font></td></tr>
+			
+		</table>>];
+  }
+}

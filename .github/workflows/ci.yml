@@ -1,0 +1,282 @@
+name: Continuous Integration
+
+# Build → tests (coverage) → static analysis (SonarQube Cloud) → vulnerability scan (Trivy).
+# Third-party actions are pinned to commit SHAs (protection against tag hijacking).
+#
+# Repository settings required for SonarQube Cloud:
+#   secrets.SONAR_TOKEN            – token from https://sonarcloud.io/account/security
+#   vars.SONAR_ORGANIZATION        – organization key
+#   vars.SONAR_PROJECT_KEY         – project key
+# Without SONAR_TOKEN the Sonar step is skipped (the rest of the pipeline still runs).
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: trackmates
+          POSTGRES_PASSWORD: trackmates
+          POSTGRES_DB: trackmates
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U trackmates"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Backend configuration for migrations and the smoke test (test values only).
+      NODE_ENV: development
+      PORT: 3001
+      HOST: 127.0.0.1
+      DB_CONNECTION_STRING: postgres://trackmates:trackmates@localhost:5432/trackmates
+      DB_DIALECT: pg
+      DB_POOL_MIN: 1
+      DB_POOL_MAX: 5
+      DB_SSL: false
+      SECRET_KEY: ci-secret-key
+      TOKEN_ALGORITHM: HS256
+      TOKEN_EXPIRES_IN: 24h
+      UDEMY_CLIENT_ID: ci
+      UDEMY_CLIENT_SECRET: ci
+      UDEMY_URL: https://www.udemy.com/api-2.0/courses/
+      OPENAI_API_KEY: ci
+      OPENAI_MODEL: ci
+      EDX_URL: https://courses.edx.org/
+      UPDATE_PASSWORD_LINK: http://localhost:3000/update-password
+      UPDATE_PASSWORD_SECRET_KEY: ci-secret-key
+      UPDATE_PASSWORD_TOKEN_ALGORITHM: HS256
+      UPDATE_PASSWORD_TOKEN_EXPIRES_IN: 1h
+      STRIPE_SECRET_KEY: sk_test_ci
+      OTEL_SDK_DISABLED: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check .editorconfig
+        run: npm run lint:editor
+
+      - name: Build (shared, backend, frontend)
+        run: |
+          cp apps/frontend/.env.example apps/frontend/.env
+          npm run build:shared
+          npm run build:backend
+          npm run build:frontend
+
+      - name: Unit tests with coverage
+        run: npm run test:coverage
+
+      - name: Apply database migrations
+        run: npm run migrate:dev -w apps/backend
+
+      - name: Smoke test (start backend, check /health and /metrics)
+        working-directory: apps/backend
+        run: |
+          node build/src/index.js > backend.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl -sf http://127.0.0.1:3001/health && break
+            sleep 2
+          done
+          curl -sf http://127.0.0.1:3001/health
+          curl -sf http://127.0.0.1:3001/metrics | grep trackmates_http_request_duration_seconds
+
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: |
+            apps/backend/coverage/lcov.info
+            packages/shared/coverage/lcov.info
+          retention-days: 7
+
+  lint:
+    name: Lint (ESLint, types, styles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The existing code base has style violations reported by newer lint rules;
+    # the job shows them but does not block the pipeline yet.
+    continue-on-error: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: |
+          npm run build:shared
+          npm run lint
+
+  sonar:
+    name: Code analysis (SonarQube Cloud)
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+    steps:
+      - name: Checkout (full history for blame information)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download coverage reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage
+
+      - name: SonarQube Cloud scan
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+
+      - name: Sonar is not configured
+        if: env.SONAR_TOKEN == ''
+        run: echo "::warning::SONAR_TOKEN secret is not set, SonarQube Cloud analysis skipped."
+
+  trivy:
+    name: Vulnerability scan (Trivy)
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Scan dependencies, secrets and configuration (report)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: LOW,MEDIUM,HIGH,CRITICAL
+          format: table
+          output: trivy-fs-report.txt
+
+      - name: Scan dependencies, secrets and configuration (SARIF)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: MEDIUM,HIGH,CRITICAL
+          format: sarif
+          output: trivy-fs.sarif
+          skip-setup-trivy: true
+
+      - name: Upload results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        # Code scanning is available for public repositories (or with GitHub Advanced Security).
+        continue-on-error: true
+        with:
+          sarif_file: trivy-fs.sarif
+          category: trivy-fs
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          push: false
+          tags: trackmates:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Scan Docker image (report)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: trackmates:${{ github.sha }}
+          severity: LOW,MEDIUM,HIGH,CRITICAL
+          format: table
+          output: trivy-image-report.txt
+          skip-setup-trivy: true
+
+      - name: Publish reports to the job summary
+        if: always()
+        run: |
+          {
+            echo "## Trivy: dependencies, secrets, configuration"
+            echo '```'
+            cat trivy-fs-report.txt 2>/dev/null || echo "no report"
+            echo '```'
+            echo "## Trivy: Docker image"
+            echo '```'
+            cat trivy-image-report.txt 2>/dev/null || echo "no report"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Trivy reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-reports
+          path: |
+            trivy-fs-report.txt
+            trivy-fs.sarif
+            trivy-image-report.txt
+          retention-days: 30
+
+      - name: Fail on critical vulnerabilities with an available fix
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: trackmates:${{ github.sha }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          skip-setup-trivy: true

@@ -1,0 +1,56 @@
+digraph G {
+  graph [rankdir=TB, fontname="Arial", fontsize=18, labelloc=t, label=<<b>API Application — Components (C4, level 3) and telemetry collection points</b>>, pad=0.4, nodesep=0.7, ranksep=0.9, splines=spline];
+  node [fontname="Arial", fontsize=12, margin="0.25,0.15", width=2.6];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.8];
+  spa [label=<<b>Web Application</b><br/><font point-size="10">[Container]</font><br/><br/>React SPA>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+  subgraph cluster_api {
+    label=<<b>API Application [Container: Node.js, Fastify]</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    otel [label=<<b>OpenTelemetry bootstrap</b><br/><font point-size="10">[Component: instrumentation.ts, OTel Node SDK]</font><br/><br/>Loaded with --import before the app;<br/>auto-instrumentation of http, Fastify,<br/>pg, undici, Socket.IO>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    hooks [label=<<b>Request hooks</b><br/><font point-size="10">[Component: Fastify onRequest/onSend/onResponse]</font><br/><br/>x-request-id, x-trace-id,<br/>request log, HTTP metrics>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    auth [label=<<b>Authorization plugin</b><br/><font point-size="10">[Component: Fastify plugin, jose (JWT)]</font><br/><br/>Verifies JWT, loads user<br/>with groups and permissions>, shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", fontcolor="black"];
+    controllers [label=<<b>Controllers</b><br/><font point-size="10">[Component: auth, users, courses, activities,
+friends, chats, files, ...]</font><br/><br/>Routes /api/v1/*, validation (Zod)>, shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", fontcolor="black"];
+    services [label=<<b>Services</b><br/><font point-size="10">[Component: TypeScript classes]</font><br/><br/>Business logic>, shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", fontcolor="black"];
+    repositories [label=<<b>Repositories</b><br/><font point-size="10">[Component: objection ORM, knex]</font><br/><br/>Data access, mapping to entities>, shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", fontcolor="black"];
+    database [label=<<b>Database module</b><br/><font point-size="10">[Component: knex pool (tarn), pg]</font><br/><br/>Connection pool,<br/>SQL query duration metrics>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    fileservice [label=<<b>File service</b><br/><font point-size="10">[Component: fs/promises]</font><br/><br/>Saves uploads to disk>, shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", fontcolor="black"];
+    socket [label=<<b>Socket service</b><br/><font point-size="10">[Component: Socket.IO]</font><br/><br/>Chat and notification events>, shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", fontcolor="black"];
+    clients [label=<<b>External API clients</b><br/><font point-size="10">[Component: openai, stripe, fetch (edX, Udemy), nodemailer]</font><br/><br/>Calls to external services>, shape=box, style="rounded,filled", fillcolor="#85BBF0", color="#85BBF0", fontcolor="black"];
+    logger [label=<<b>Logger</b><br/><font point-size="10">[Component: pino]</font><br/><br/>JSON logs, level, file output,<br/>trace_id / span_id mixin>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    metrics [label=<<b>Metrics module</b><br/><font point-size="10">[Component: prom-client]</font><br/><br/>GET /metrics: process, HTTP,<br/>DB, pool, WebSocket metrics>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+    monitor [label=<<b>Runtime monitor</b><br/><font point-size="10">[Component: perf_hooks]</font><br/><br/>GET /health: CPU, memory,<br/>event loop delay / ELU, GC>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+  }
+  db [label=<<b>Database</b><br/><font point-size="10">[Container]</font><br/><br/>PostgreSQL>, shape=cylinder, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
+  external [label=<<b>External services</b><br/><font point-size="10">[External System]</font><br/><br/>edX, Udemy, OpenAI, Stripe, SMTP>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
+  observability [label=<<b>Observability stack</b><br/><font point-size="10">[Container]</font><br/><br/>Jaeger, Prometheus, Grafana>, shape=box, style="rounded,filled", fillcolor="#2F9E44", color="#2F9E44", fontcolor="white"];
+  spa -> hooks [label=<HTTPS /api/v1<br/><font point-size="9">[JSON]</font>>, color="#707070", fontcolor="#404040"];
+  spa -> socket [label=<WebSocket>, color="#707070", fontcolor="#404040"];
+  hooks -> auth [label=<every request>, color="#707070", fontcolor="#404040"];
+  auth -> controllers [label=<authorized request>, color="#707070", fontcolor="#404040"];
+  controllers -> services [label=<calls>, color="#707070", fontcolor="#404040"];
+  services -> repositories [label=<calls>, color="#707070", fontcolor="#404040"];
+  repositories -> database [label=<queries>, color="#707070", fontcolor="#404040"];
+  database -> db [label=<SQL<br/><font point-size="9">[pg]</font>>, color="#707070", fontcolor="#404040"];
+  services -> fileservice [label=<uploads>, color="#707070", fontcolor="#404040"];
+  services -> socket [label=<emits events>, color="#707070", fontcolor="#404040"];
+  services -> clients [label=<calls>, color="#707070", fontcolor="#404040"];
+  clients -> external [label=<HTTPS<br/><font point-size="9">[traceparent]</font>>, color="#707070", fontcolor="#404040"];
+  hooks -> logger [label=<request log>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  hooks -> metrics [label=<HTTP duration>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  database -> metrics [label=<query duration, pool>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  socket -> metrics [label=<clients>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  otel -> observability [label=<spans<br/><font point-size="9">[OTLP/HTTP]</font>>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  observability -> metrics [label=<scrape /metrics>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  logger -> observability [label=<JSON logs>, color="#E8590C", fontcolor="#E8590C", style=dashed, penwidth=1.6];
+  subgraph cluster_legend {
+    label=<<b>Legend</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
+    legend [shape=plaintext, label=<<table border="0" cellspacing="4">
+			<tr><td bgcolor="#08427B"><font color="white"> Person </font></td>
+					<td bgcolor="#1168BD"><font color="white"> System / container </font></td>
+					<td bgcolor="#85BBF0"> Component </td>
+					<td bgcolor="#999999"><font color="white"> External system </font></td>
+					<td bgcolor="#2F9E44"><font color="white"> Observability </font></td></tr>
+			<tr><td colspan="5"><font color="#E8590C">- - - &gt; telemetry: logs, metrics, traces (collection points)</font></td></tr>
+		</table>>];
+  }
+}

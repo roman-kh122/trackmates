@@ -1,0 +1,54 @@
+# EditorConfig — unified code style for all editors and IDEs (https://editorconfig.org).
+# Values match Prettier (prettier.config.ts). Checked in CI by `npm run lint:editor`
+# (editorconfig-checker).
+root = true
+
+# Defaults for every file
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = tab
+indent_size = 2
+tab_width = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Source code: TypeScript / JavaScript / React, styles, markup
+[*.{ts,tsx,js,jsx,mjs,cjs,css,html}]
+indent_style = tab
+max_line_length = off
+
+# JSON (package.json, tsconfig, Grafana dashboards) — formatted by Prettier with tabs
+[*.json]
+indent_style = tab
+
+# YAML does not allow tabs (GitHub Actions, docker-compose, Prometheus, Grafana provisioning)
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# Markdown: two trailing spaces may mean a line break, lists are indented with spaces
+[*.md]
+indent_style = space
+indent_size = unset
+trim_trailing_whitespace = false
+
+# Docker, shell scripts, properties, PlantUML diagrams
+[{Dockerfile,*.dockerfile}]
+indent_style = space
+indent_size = 4
+
+[*.sh]
+indent_style = space
+indent_size = 2
+
+[*.{properties,puml}]
+indent_style = space
+indent_size = 2
+
+# Generated files — not edited manually
+[{package-lock.json,**/CHANGELOG.md}]
+indent_style = unset
+indent_size = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset

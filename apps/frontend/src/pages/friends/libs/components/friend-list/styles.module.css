@@ -1,0 +1,37 @@
+@import url("~/assets/css/media.css");
+
+.friends {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	padding: 0;
+	overflow: visible;
+}
+
+.friend-item {
+	display: flex;
+	overflow: hidden;
+	list-style: none;
+	cursor: pointer;
+	border-radius: 12px;
+	box-shadow: 0 0 8px 1px var(--shadow-color);
+	transition: 0.3s ease;
+}
+
+@media screen and (--large-screen) {
+	.friends {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media screen and (--medium-screen) {
+	.friends {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media screen and (--small-screen) {
+	.friends {
+		grid-template-columns: 1fr;
+	}
+}

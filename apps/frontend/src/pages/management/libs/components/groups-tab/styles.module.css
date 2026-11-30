@@ -1,0 +1,62 @@
+@import url("~/assets/css/media.css");
+
+.container {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	row-gap: 40px;
+	width: 100%;
+	margin-bottom: 40px;
+}
+
+.table-container {
+	display: grid;
+	width: 100%;
+	overflow-x: auto;
+	background-color: var(--main-white);
+	border-radius: 16px 16px 0 0;
+}
+
+.group-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: end;
+	padding: 20px;
+	color: var(--main-white);
+	background-color: var(--color-menu);
+	border-radius: 16px;
+}
+
+.input {
+	flex-basis: 300px;
+}
+
+.button {
+	height: 37px;
+}
+
+.column-buttons {
+	display: flex;
+	flex-direction: row;
+	column-gap: 30px;
+}
+
+@media screen and (--medium-screen) {
+	.button,
+	.input {
+		flex-grow: 1;
+	}
+}
+
+@media (--hover-active) {
+	.icon-button:hover {
+		color: var(--main-orange);
+		background-color: transparent;
+	}
+
+	.icon-button:disabled:hover {
+		color: var(--color-text-100);
+		background-color: transparent;
+	}
+}

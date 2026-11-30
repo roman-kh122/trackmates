@@ -1,0 +1,34 @@
+# editors
+.idea
+.vscode
+
+# dependencies
+node_modules
+
+# production
+build
+
+# misc
+.DS_Store
+.env
+
+# dev-dist
+dev-dist
+
+# uploaded files
+uploads
+
+# logs and profiling output
+logs
+.clinic
+profiles
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+
+# test coverage
+coverage
+
+# Word documents (reports) and Office lock files
+docs/**/*.docx
+~$*
