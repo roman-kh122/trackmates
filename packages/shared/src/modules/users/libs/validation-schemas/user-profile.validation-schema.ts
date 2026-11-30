@@ -16,9 +16,7 @@ type UserProfileRequestValidationDto = {
 			z.ZodUnion<[z.ZodString, z.ZodLiteral<null>]>
 		>
 	>;
-	sex: z.ZodNullable<
-		z.ZodEnum<{ [Key in ValueOf<typeof UserSex>]: Key }>
-	>;
+	sex: z.ZodNullable<z.ZodEnum<{ [Key in ValueOf<typeof UserSex>]: Key }>>;
 };
 
 const userProfile = z.object<UserProfileRequestValidationDto>({

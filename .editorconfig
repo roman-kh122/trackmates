@@ -1,6 +1,6 @@
 # EditorConfig — unified code style for all editors and IDEs (https://editorconfig.org).
-# Values match Prettier (prettier.config.ts). Checked in CI by `npm run lint:editor`
-# (editorconfig-checker).
+# Values match Prettier (prettier.config.ts). Checked in CI by `npm run check:editorconfig`
+# (scripts/check-editorconfig.js).
 root = true
 
 # Defaults for every file

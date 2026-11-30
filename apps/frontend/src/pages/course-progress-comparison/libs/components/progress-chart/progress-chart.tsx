@@ -19,7 +19,7 @@ const ProgressChart: React.FC<Properties> = ({
 		};
 	});
 
-	const friendName = friend ? friend.nickname ?? friend.firstName : "Friend";
+	const friendName = friend ? (friend.nickname ?? friend.firstName) : "Friend";
 
 	return (
 		<div className={styles["container"]}>

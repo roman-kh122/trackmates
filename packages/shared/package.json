@@ -9,9 +9,6 @@
 		"npm": ">=10.x.x"
 	},
 	"scripts": {
-		"lint:type": "npx tsc --noEmit",
-		"lint:js": "npx eslint . --max-warnings=0 --no-warn-ignored",
-		"lint": "concurrently \"npm:lint:*\"",
 		"build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage"

@@ -15,7 +15,7 @@ COPY apps/frontend/package.json apps/frontend/
 COPY packages/shared/package.json packages/shared/
 RUN npm ci --ignore-scripts
 
-COPY tsconfig.json packages.d.ts ./
+COPY tsconfig.json ./
 COPY packages/shared packages/shared
 COPY apps/backend apps/backend
 COPY apps/frontend apps/frontend

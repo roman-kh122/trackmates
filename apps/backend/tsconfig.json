@@ -5,7 +5,7 @@
 	"files": ["index.d.ts"],
 	"compilerOptions": {
 		"paths": {
-			"~/*": ["./src/*"],
-		},
-	},
+			"~/*": ["./src/*"]
+		}
+	}
 }

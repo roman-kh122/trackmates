@@ -6,14 +6,12 @@ digraph G {
   subgraph cluster_gha {
     label=<<b>GitHub Actions: .github/workflows/ci.yml</b>>; style="dashed,rounded"; color="#444444"; fontcolor="#444444"; fontsize=13; margin=18;
     build [label=<<b>1. Build and test</b><br/><font point-size="10">[Job]</font><br/><br/>npm ci, .editorconfig check,<br/>build shared/backend/frontend,<br/>Vitest + coverage (lcov),<br/>migrations on PostgreSQL service,<br/>smoke test /health, /metrics>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
-    lint [label=<<b>Lint</b><br/><font point-size="10">[Job]</font><br/><br/>ESLint, TypeScript, Stylelint,<br/>knip (non-blocking)>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
     sonar [label=<<b>2. SonarQube Cloud</b><br/><font point-size="10">[Job]</font><br/><br/>Static analysis + coverage<br/>(bugs, vulnerabilities,<br/>code smells, duplications)>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
     trivy [label=<<b>3. Trivy</b><br/><font point-size="10">[Job]</font><br/><br/>fs scan: dependencies, secrets,<br/>misconfig (Dockerfile, compose);<br/>image scan; fails on fixable CRITICAL>, shape=box, style="rounded,filled", fillcolor="#438DD5", color="#438DD5", fontcolor="white"];
   }
   sonarcloud [label=<<b>SonarQube Cloud</b><br/><font point-size="10">[External System]</font><br/><br/>Quality gate, issues, coverage>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
   security [label=<<b>GitHub Security / Artifacts</b><br/><font point-size="10">[External System]</font><br/><br/>Code scanning alerts (SARIF),<br/>artifacts, job summary>, shape=box, style="rounded,filled", fillcolor="#999999", color="#999999", fontcolor="white"];
   dev -> build [label=<triggers>, color="#707070", fontcolor="#404040"];
-  dev -> lint [label=<triggers>, color="#707070", fontcolor="#404040"];
   build -> sonar [label=<coverage artifact>, color="#707070", fontcolor="#404040"];
   build -> trivy [label=<on success>, color="#707070", fontcolor="#404040"];
   sonar -> sonarcloud [label=<analysis<br/><font point-size="9">[SONAR_TOKEN]</font>>, color="#707070", fontcolor="#404040"];

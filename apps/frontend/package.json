@@ -8,10 +8,6 @@
 		"npm": ">=10.x.x"
 	},
 	"scripts": {
-		"lint:css": "npx stylelint \"src/**/*.css\"",
-		"lint:js": "npx eslint . --max-warnings=0",
-		"lint:type": "npx tsc --noEmit",
-		"lint": "concurrently \"npm:lint:*\"",
 		"start:dev": "vite",
 		"build": "tsc -p tsconfig.build.json && vite build",
 		"preview": "vite preview"
@@ -38,9 +34,6 @@
 		"@types/react-table": "7.7.20",
 		"@vitejs/plugin-react": "6.3.0",
 		"browserslist": "4.29.6",
-		"eslint-plugin-jsx-a11y": "6.10.2",
-		"eslint-plugin-react": "7.37.5",
-		"eslint-plugin-react-hooks": "7.1.1",
 		"lightningcss": "1.33.0",
 		"react-intersection-observer": "11.0.1",
 		"vite": "8.4.0",

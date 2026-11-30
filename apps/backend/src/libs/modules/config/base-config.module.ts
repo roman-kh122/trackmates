@@ -172,7 +172,15 @@ class BaseConfig implements Config {
 					default: "info",
 					doc: "Minimal log level",
 					env: "LOG_LEVEL",
-					format: ["trace", "debug", "info", "warn", "error", "fatal", "silent"],
+					format: [
+						"trace",
+						"debug",
+						"info",
+						"warn",
+						"error",
+						"fatal",
+						"silent",
+					],
 				},
 				RUNTIME_STATS_INTERVAL_MS: {
 					default: 0,

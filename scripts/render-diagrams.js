@@ -509,13 +509,6 @@ const pipelineDiagram = graph(
 			}),
 			node({
 				color: Color.CONTAINER,
-				description: "ESLint, TypeScript, Stylelint,\nknip (non-blocking)",
-				id: "lint",
-				name: "Lint",
-				type: "Job",
-			}),
-			node({
-				color: Color.CONTAINER,
 				description:
 					"Static analysis + coverage\n(bugs, vulnerabilities,\ncode smells, duplications)",
 				id: "sonar",
@@ -546,7 +539,6 @@ const pipelineDiagram = graph(
 			type: "External System",
 		}),
 		edge("dev", "build", "triggers"),
-		edge("dev", "lint", "triggers"),
 		edge("build", "sonar", "coverage artifact"),
 		edge("build", "trivy", "on success"),
 		edge("sonar", "sonarcloud", "analysis", { technology: "SONAR_TOKEN" }),

@@ -1,7 +1,6 @@
 {
 	"include": ["**/*.ts", "**/*.js"],
-	"exclude": ["node_modules", "apps", "packages", "dangerfile.ts"],
-	"files": ["packages.d.ts"],
+	"exclude": ["node_modules", "apps", "packages"],
 	"compilerOptions": {
 		"strict": true,
 		"noUncheckedIndexedAccess": true,
@@ -12,6 +11,6 @@
 		"resolveJsonModule": true,
 		"target": "ESNext",
 		"module": "NodeNext",
-		"moduleResolution": "NodeNext",
-	},
+		"moduleResolution": "NodeNext"
+	}
 }

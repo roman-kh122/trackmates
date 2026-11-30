@@ -1,229 +1,229 @@
 {
-  "meta": {
-    "connections": "10",
-    "date": "2026-11-30T11:16:48.800Z",
-    "durationPerScenarioSeconds": "20",
-    "node": "v25.2.0",
-    "rssBeforeMb": 234.14,
-    "target": "http://localhost:3101",
-    "testUsers": 30
-  },
-  "results": [
-    {
-      "description": "Health check (framework overhead + `select 1`)",
-      "errors": 0,
-      "latencyMs": {
-        "average": 0.11,
-        "max": 12,
-        "p50": 0,
-        "p90": 0,
-        "p99": 1
-      },
-      "name": "health",
-      "non2xx": 0,
-      "requests": 270170,
-      "requestsPerSecond": 13508.8,
-      "runtime": {
-        "cpuPercentAvg": 100.3,
-        "cpuPercentMax": 126.44,
-        "eventLoopDelayP99MsMax": 21.18,
-        "eventLoopUtilizationAvg": 0.96,
-        "gcCount": 166,
-        "gcPauseMs": 52.85,
-        "heapUsedMbMax": 108.36,
-        "rssMbMax": 240.39
-      },
-      "throughputKbPerSecond": 8267.4,
-      "type": "framework"
-    },
-    {
-      "description": "JWT verification + user lookup",
-      "errors": 0,
-      "latencyMs": {
-        "average": 6.03,
-        "max": 41,
-        "p50": 6,
-        "p90": 8,
-        "p99": 11
-      },
-      "name": "authenticated-user",
-      "non2xx": 0,
-      "requests": 30609,
-      "requestsPerSecond": 1530.45,
-      "runtime": {
-        "cpuPercentAvg": 109.49,
-        "cpuPercentMax": 137.18,
-        "eventLoopDelayP99MsMax": 15.85,
-        "eventLoopUtilizationAvg": 0.99,
-        "gcCount": 226,
-        "gcPauseMs": 135.73,
-        "heapUsedMbMax": 110.53,
-        "rssMbMax": 248.25
-      },
-      "throughputKbPerSecond": 766.75,
-      "type": "db"
-    },
-    {
-      "description": "Activities feed (joins, pagination)",
-      "errors": 0,
-      "latencyMs": {
-        "average": 15.41,
-        "max": 58,
-        "p50": 15,
-        "p90": 18,
-        "p99": 22
-      },
-      "name": "activities",
-      "non2xx": 0,
-      "requests": 12581,
-      "requestsPerSecond": 629.05,
-      "runtime": {
-        "cpuPercentAvg": 112.18,
-        "cpuPercentMax": 140.71,
-        "eventLoopDelayP99MsMax": 16.16,
-        "eventLoopUtilizationAvg": 1,
-        "gcCount": 282,
-        "gcPauseMs": 385.5,
-        "heapUsedMbMax": 267.72,
-        "rssMbMax": 424.76
-      },
-      "throughputKbPerSecond": 150.51,
-      "type": "db"
-    },
-    {
-      "description": "Followings list (joins, pagination)",
-      "errors": 0,
-      "latencyMs": {
-        "average": 16.5,
-        "max": 35,
-        "p50": 16,
-        "p90": 19,
-        "p99": 23
-      },
-      "name": "followings",
-      "non2xx": 0,
-      "requests": 11782,
-      "requestsPerSecond": 589.1,
-      "runtime": {
-        "cpuPercentAvg": 104.07,
-        "cpuPercentMax": 113.95,
-        "eventLoopDelayP99MsMax": 15.86,
-        "eventLoopUtilizationAvg": 0.99,
-        "gcCount": 240,
-        "gcPauseMs": 170.68,
-        "heapUsedMbMax": 148.07,
-        "rssMbMax": 425.93
-      },
-      "throughputKbPerSecond": 1551.6,
-      "type": "db"
-    },
-    {
-      "description": "Potential followings (filtering over all users)",
-      "errors": 0,
-      "latencyMs": {
-        "average": 19.85,
-        "max": 57,
-        "p50": 19,
-        "p90": 23,
-        "p99": 28
-      },
-      "name": "potential-followings",
-      "non2xx": 0,
-      "requests": 9845,
-      "requestsPerSecond": 492.25,
-      "runtime": {
-        "cpuPercentAvg": 100.8,
-        "cpuPercentMax": 106.18,
-        "eventLoopDelayP99MsMax": 16.38,
-        "eventLoopUtilizationAvg": 0.99,
-        "gcCount": 221,
-        "gcPauseMs": 147.3,
-        "heapUsedMbMax": 159.79,
-        "rssMbMax": 426.4
-      },
-      "throughputKbPerSecond": 418.21,
-      "type": "db"
-    },
-    {
-      "description": "User courses with search",
-      "errors": 0,
-      "latencyMs": {
-        "average": 12.33,
-        "max": 33,
-        "p50": 12,
-        "p90": 14,
-        "p99": 17
-      },
-      "name": "user-courses",
-      "non2xx": 0,
-      "requests": 15602,
-      "requestsPerSecond": 780.1,
-      "runtime": {
-        "cpuPercentAvg": 103.26,
-        "cpuPercentMax": 110.85,
-        "eventLoopDelayP99MsMax": 15.95,
-        "eventLoopUtilizationAvg": 0.99,
-        "gcCount": 226,
-        "gcPauseMs": 169.18,
-        "heapUsedMbMax": 235.65,
-        "rssMbMax": 428.07
-      },
-      "throughputKbPerSecond": 186.64,
-      "type": "db"
-    },
-    {
-      "description": "Sign in (bcrypt password hashing, CPU bound)",
-      "errors": 0,
-      "latencyMs": {
-        "average": 125.5,
-        "max": 223,
-        "p50": 104,
-        "p90": 201,
-        "p99": 210
-      },
-      "name": "sign-in",
-      "non2xx": 0,
-      "requests": 1589,
-      "requestsPerSecond": 79.45,
-      "runtime": {
-        "cpuPercentAvg": 390.32,
-        "cpuPercentMax": 406.16,
-        "eventLoopDelayP99MsMax": 24.92,
-        "eventLoopUtilizationAvg": 0.1,
-        "gcCount": 17,
-        "gcPauseMs": 11.69,
-        "heapUsedMbMax": 262.45,
-        "rssMbMax": 427.66
-      },
-      "throughputKbPerSecond": 49.43,
-      "type": "cpu"
-    },
-    {
-      "description": "Avatar upload (multipart 16 KB, disk write + DB)",
-      "errors": 0,
-      "latencyMs": {
-        "average": 17.79,
-        "max": 51,
-        "p50": 17,
-        "p90": 22,
-        "p99": 31
-      },
-      "name": "upload-avatar",
-      "non2xx": 0,
-      "requests": 10943,
-      "requestsPerSecond": 547.15,
-      "runtime": {
-        "cpuPercentAvg": 143.69,
-        "cpuPercentMax": 292.06,
-        "eventLoopDelayP99MsMax": 23.43,
-        "eventLoopUtilizationAvg": 0.97,
-        "gcCount": 138,
-        "gcPauseMs": 168.5,
-        "heapUsedMbMax": 259.32,
-        "rssMbMax": 448.47
-      },
-      "throughputKbPerSecond": 212.26,
-      "type": "io"
-    }
-  ]
+	"meta": {
+		"connections": "10",
+		"date": "2026-11-30T11:16:48.800Z",
+		"durationPerScenarioSeconds": "20",
+		"node": "v25.2.0",
+		"rssBeforeMb": 234.14,
+		"target": "http://localhost:3101",
+		"testUsers": 30
+	},
+	"results": [
+		{
+			"description": "Health check (framework overhead + `select 1`)",
+			"errors": 0,
+			"latencyMs": {
+				"average": 0.11,
+				"max": 12,
+				"p50": 0,
+				"p90": 0,
+				"p99": 1
+			},
+			"name": "health",
+			"non2xx": 0,
+			"requests": 270170,
+			"requestsPerSecond": 13508.8,
+			"runtime": {
+				"cpuPercentAvg": 100.3,
+				"cpuPercentMax": 126.44,
+				"eventLoopDelayP99MsMax": 21.18,
+				"eventLoopUtilizationAvg": 0.96,
+				"gcCount": 166,
+				"gcPauseMs": 52.85,
+				"heapUsedMbMax": 108.36,
+				"rssMbMax": 240.39
+			},
+			"throughputKbPerSecond": 8267.4,
+			"type": "framework"
+		},
+		{
+			"description": "JWT verification + user lookup",
+			"errors": 0,
+			"latencyMs": {
+				"average": 6.03,
+				"max": 41,
+				"p50": 6,
+				"p90": 8,
+				"p99": 11
+			},
+			"name": "authenticated-user",
+			"non2xx": 0,
+			"requests": 30609,
+			"requestsPerSecond": 1530.45,
+			"runtime": {
+				"cpuPercentAvg": 109.49,
+				"cpuPercentMax": 137.18,
+				"eventLoopDelayP99MsMax": 15.85,
+				"eventLoopUtilizationAvg": 0.99,
+				"gcCount": 226,
+				"gcPauseMs": 135.73,
+				"heapUsedMbMax": 110.53,
+				"rssMbMax": 248.25
+			},
+			"throughputKbPerSecond": 766.75,
+			"type": "db"
+		},
+		{
+			"description": "Activities feed (joins, pagination)",
+			"errors": 0,
+			"latencyMs": {
+				"average": 15.41,
+				"max": 58,
+				"p50": 15,
+				"p90": 18,
+				"p99": 22
+			},
+			"name": "activities",
+			"non2xx": 0,
+			"requests": 12581,
+			"requestsPerSecond": 629.05,
+			"runtime": {
+				"cpuPercentAvg": 112.18,
+				"cpuPercentMax": 140.71,
+				"eventLoopDelayP99MsMax": 16.16,
+				"eventLoopUtilizationAvg": 1,
+				"gcCount": 282,
+				"gcPauseMs": 385.5,
+				"heapUsedMbMax": 267.72,
+				"rssMbMax": 424.76
+			},
+			"throughputKbPerSecond": 150.51,
+			"type": "db"
+		},
+		{
+			"description": "Followings list (joins, pagination)",
+			"errors": 0,
+			"latencyMs": {
+				"average": 16.5,
+				"max": 35,
+				"p50": 16,
+				"p90": 19,
+				"p99": 23
+			},
+			"name": "followings",
+			"non2xx": 0,
+			"requests": 11782,
+			"requestsPerSecond": 589.1,
+			"runtime": {
+				"cpuPercentAvg": 104.07,
+				"cpuPercentMax": 113.95,
+				"eventLoopDelayP99MsMax": 15.86,
+				"eventLoopUtilizationAvg": 0.99,
+				"gcCount": 240,
+				"gcPauseMs": 170.68,
+				"heapUsedMbMax": 148.07,
+				"rssMbMax": 425.93
+			},
+			"throughputKbPerSecond": 1551.6,
+			"type": "db"
+		},
+		{
+			"description": "Potential followings (filtering over all users)",
+			"errors": 0,
+			"latencyMs": {
+				"average": 19.85,
+				"max": 57,
+				"p50": 19,
+				"p90": 23,
+				"p99": 28
+			},
+			"name": "potential-followings",
+			"non2xx": 0,
+			"requests": 9845,
+			"requestsPerSecond": 492.25,
+			"runtime": {
+				"cpuPercentAvg": 100.8,
+				"cpuPercentMax": 106.18,
+				"eventLoopDelayP99MsMax": 16.38,
+				"eventLoopUtilizationAvg": 0.99,
+				"gcCount": 221,
+				"gcPauseMs": 147.3,
+				"heapUsedMbMax": 159.79,
+				"rssMbMax": 426.4
+			},
+			"throughputKbPerSecond": 418.21,
+			"type": "db"
+		},
+		{
+			"description": "User courses with search",
+			"errors": 0,
+			"latencyMs": {
+				"average": 12.33,
+				"max": 33,
+				"p50": 12,
+				"p90": 14,
+				"p99": 17
+			},
+			"name": "user-courses",
+			"non2xx": 0,
+			"requests": 15602,
+			"requestsPerSecond": 780.1,
+			"runtime": {
+				"cpuPercentAvg": 103.26,
+				"cpuPercentMax": 110.85,
+				"eventLoopDelayP99MsMax": 15.95,
+				"eventLoopUtilizationAvg": 0.99,
+				"gcCount": 226,
+				"gcPauseMs": 169.18,
+				"heapUsedMbMax": 235.65,
+				"rssMbMax": 428.07
+			},
+			"throughputKbPerSecond": 186.64,
+			"type": "db"
+		},
+		{
+			"description": "Sign in (bcrypt password hashing, CPU bound)",
+			"errors": 0,
+			"latencyMs": {
+				"average": 125.5,
+				"max": 223,
+				"p50": 104,
+				"p90": 201,
+				"p99": 210
+			},
+			"name": "sign-in",
+			"non2xx": 0,
+			"requests": 1589,
+			"requestsPerSecond": 79.45,
+			"runtime": {
+				"cpuPercentAvg": 390.32,
+				"cpuPercentMax": 406.16,
+				"eventLoopDelayP99MsMax": 24.92,
+				"eventLoopUtilizationAvg": 0.1,
+				"gcCount": 17,
+				"gcPauseMs": 11.69,
+				"heapUsedMbMax": 262.45,
+				"rssMbMax": 427.66
+			},
+			"throughputKbPerSecond": 49.43,
+			"type": "cpu"
+		},
+		{
+			"description": "Avatar upload (multipart 16 KB, disk write + DB)",
+			"errors": 0,
+			"latencyMs": {
+				"average": 17.79,
+				"max": 51,
+				"p50": 17,
+				"p90": 22,
+				"p99": 31
+			},
+			"name": "upload-avatar",
+			"non2xx": 0,
+			"requests": 10943,
+			"requestsPerSecond": 547.15,
+			"runtime": {
+				"cpuPercentAvg": 143.69,
+				"cpuPercentMax": 292.06,
+				"eventLoopDelayP99MsMax": 23.43,
+				"eventLoopUtilizationAvg": 0.97,
+				"gcCount": 138,
+				"gcPauseMs": 168.5,
+				"heapUsedMbMax": 259.32,
+				"rssMbMax": 448.47
+			},
+			"throughputKbPerSecond": 212.26,
+			"type": "io"
+		}
+	]
 }

@@ -1,11 +1,7 @@
 import fastifyStatic from "@fastify/static";
 import swagger, { type StaticDocumentSpec } from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
-import {
-	isSpanContextValid,
-	SpanStatusCode,
-	trace,
-} from "@opentelemetry/api";
+import { isSpanContextValid, SpanStatusCode, trace } from "@opentelemetry/api";
 import Fastify, {
 	type FastifyError,
 	type FastifyInstance,

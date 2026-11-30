@@ -13,8 +13,7 @@ type ServerCommonErrorResponse = {
 };
 
 type ServerErrorResponse =
-	| ServerCommonErrorResponse
-	| ServerValidationErrorResponse;
+	ServerCommonErrorResponse | ServerValidationErrorResponse;
 
 export {
 	type ServerCommonErrorResponse,

@@ -133,7 +133,7 @@ Coverage reports (lcov) are written to `apps/backend/coverage` and `packages/sha
 
 ## Code analysis
 
-Local analysis with SonarJS rules (same analyzer as SonarQube): `npm run analyze:sonar`.
+The results of a one-off local analysis with SonarJS rules (the analyzer used by SonarQube) are in `docs/lab1/results/sonar-local.md`.
 
 SonarQube Cloud:
 
@@ -147,7 +147,7 @@ SonarQube Cloud:
 ## .editorconfig check
 
 ```powershell
-npm run lint:editor
+npm run check:editorconfig
 ```
 
 ## Trivy

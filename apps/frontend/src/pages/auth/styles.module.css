@@ -7,7 +7,8 @@
 	padding-top: 178px;
 	padding-bottom: 20px;
 	background-color: var(--color-menu);
-	background-image: url("~/assets/img/background-cloud-one.svg"),
+	background-image:
+		url("~/assets/img/background-cloud-one.svg"),
 		url("~/assets/img/background-cloud-two.svg"),
 		url("~/assets/img/background-cloud-three.svg"),
 		url("~/assets/img/background-cloud-four.svg"),
@@ -120,7 +121,8 @@
 
 @media screen and (--medium-screen) {
 	.container {
-		background-image: url("~/assets/img/background-cloud-one.svg"),
+		background-image:
+			url("~/assets/img/background-cloud-one.svg"),
 			url("~/assets/img/background-cloud-three.svg"),
 			url("~/assets/img/background-cloud-four.svg"),
 			url("~/assets/img/background-cloud-five.svg"),
@@ -137,7 +139,8 @@
 @media screen and (--small-screen) {
 	.container {
 		padding: 0;
-		background-image: url("~/assets/img/background-cloud-four.svg"),
+		background-image:
+			url("~/assets/img/background-cloud-four.svg"),
 			url("~/assets/img/background-cloud-five.svg");
 		background-position:
 			calc(50% - 160px) 90%,

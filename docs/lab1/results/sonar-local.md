@@ -1,24 +1,24 @@
 # Static analysis with SonarJS rules (local)
 
-Command: `npm run analyze:sonar` (ESLint + eslint-plugin-sonarjs, recommended profile — the analyzer used by SonarQube/SonarCloud for JS/TS).
+One-off run (ESLint + eslint-plugin-sonarjs, recommended profile — the analyzer used by SonarQube/SonarCloud for JS/TS).
 
 Date: 2026-11-30. Analyzed files: 1121. Issues: 51.
 
 ## Summary by rule
 
-| Rule | Type | Description | Count |
-|---|---|---|---|
-| `sonarjs/public-static-readonly` | Code smell | Public static fields should be readonly | 13 |
-| `sonarjs/void-use` | Code smell | void operator should not be used | 12 |
-| `sonarjs/super-linear-regex` | Vulnerability (ReDoS) | Regular expressions should not be vulnerable to super-linear runtime due to backtracking | 11 |
-| `sonarjs/deprecation` | Code smell | Deprecated APIs should not be used | 8 |
-| `sonarjs/no-nested-template-literals` | Code smell | Template literals should not be nested | 1 |
-| `sonarjs/no-os-command-from-path` | Security hotspot | OS commands should not be searched in PATH | 1 |
-| `sonarjs/different-types-comparison` | Bug | Strict equality should not be used between different types | 1 |
-| `sonarjs/unused-import` | Code smell | Unused imports should be removed | 1 |
-| `sonarjs/constructor-for-side-effects` | Code smell | Objects should not be created only for side effects | 1 |
-| `sonarjs/no-async-constructor` | Code smell | Constructors should not contain asynchronous operations | 1 |
-| `sonarjs/prefer-regexp-exec` | Code smell | RegExp.exec() should be preferred over String.match() | 1 |
+| Rule                                   | Type                  | Description                                                                              | Count |
+| -------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------- | ----- |
+| `sonarjs/public-static-readonly`       | Code smell            | Public static fields should be readonly                                                  | 13    |
+| `sonarjs/void-use`                     | Code smell            | void operator should not be used                                                         | 12    |
+| `sonarjs/super-linear-regex`           | Vulnerability (ReDoS) | Regular expressions should not be vulnerable to super-linear runtime due to backtracking | 11    |
+| `sonarjs/deprecation`                  | Code smell            | Deprecated APIs should not be used                                                       | 8     |
+| `sonarjs/no-nested-template-literals`  | Code smell            | Template literals should not be nested                                                   | 1     |
+| `sonarjs/no-os-command-from-path`      | Security hotspot      | OS commands should not be searched in PATH                                               | 1     |
+| `sonarjs/different-types-comparison`   | Bug                   | Strict equality should not be used between different types                               | 1     |
+| `sonarjs/unused-import`                | Code smell            | Unused imports should be removed                                                         | 1     |
+| `sonarjs/constructor-for-side-effects` | Code smell            | Objects should not be created only for side effects                                      | 1     |
+| `sonarjs/no-async-constructor`         | Code smell            | Constructors should not contain asynchronous operations                                  | 1     |
+| `sonarjs/prefer-regexp-exec`           | Code smell            | RegExp.exec() should be preferred over String.match()                                    | 1     |
 
 ## Issues
 

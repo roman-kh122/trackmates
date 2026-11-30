@@ -51,9 +51,7 @@ class FileService implements Service {
 		contentType: ValueOf<typeof ContentType>,
 	): Promise<string> {
 		const extension = contentTypeToExtension[contentType];
-		const fileName = extension
-			? `${randomUUID()}.${extension}`
-			: randomUUID();
+		const fileName = extension ? `${randomUUID()}.${extension}` : randomUUID();
 
 		try {
 			await mkdir(this.uploadsDirectory, { recursive: true });

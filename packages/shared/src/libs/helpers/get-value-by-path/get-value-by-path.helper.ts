@@ -1,8 +1,7 @@
 type GetFieldType<TData, TPath> = TPath extends `${infer Left}.${infer Right}`
 	? Left extends keyof TData
-		?
-				| Extract<TData[Left], undefined>
-				| GetFieldType<Exclude<TData[Left], undefined>, Right>
+		? | Extract<TData[Left], undefined>
+			| GetFieldType<Exclude<TData[Left], undefined>, Right>
 		: undefined
 	: TPath extends keyof TData
 		? TData[TPath]

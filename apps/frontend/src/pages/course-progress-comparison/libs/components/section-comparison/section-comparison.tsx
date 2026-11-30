@@ -35,7 +35,7 @@ const SectionComparison: React.FC<Properties> = ({
 		},
 	);
 
-	const friendName = friend ? friend.nickname ?? friend.firstName : "Friend";
+	const friendName = friend ? (friend.nickname ?? friend.firstName) : "Friend";
 
 	const handleToggle = useCallback(
 		(sectionId: number, sectionStatus: SectionStatusResponseDto | null) =>
