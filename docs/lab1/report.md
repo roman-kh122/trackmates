@@ -217,6 +217,16 @@
 | `no-os-command-from-path`    | Security hotspot      | 1         | скрипт профілювання запускає `npx` із PATH (прийнятно для dev-скрипта)                                                                                                                                          |
 | інші                         | Code smell            | 5         | вкладені шаблонні рядки, невикористаний імпорт, асинхронна операція в конструкторі тощо                                                                                                                         |
 
+### Результати SonarQube Cloud (після підключення проєкту)
+
+Перший аналіз (коміт `a5872bf`): **38 відкритих проблем** — 4 bugs, 22 vulnerabilities, 12 code smells; Reliability E, Security E. Серед них: пароль PostgreSQL у `ci.yml` (Blocker), 17 path traversal і 1 SSRF через аргументи CLI в dev-скриптах, 11 ReDoS-регулярних виразів, некоректні media-запити CSS, `npm ci` без `--ignore-scripts`, невикористаний `Gauge`.
+
+Після виправлень (коміт `c9791d3`): **0 проблем**, Reliability / Security / Maintainability — A / A / A, Quality Gate — Passed, дублювання 3,6 %.
+
+Примітка: проєкт аналізується через Automatic Analysis SonarQube Cloud — він не імпортує покриття тестами. Щоб бачити покриття, потрібно вимкнути Automatic Analysis і задати `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` (тоді аналіз виконує крок CI з lcov-звітами).
+
+Вартість трейсингу на наповненій БД: [results/tracing-overhead-ab-seeded.md](results/tracing-overhead-ab-seeded.md) — authenticated-user −17 %, activities −7 %.
+
 ## 6. `.editorconfig`
 
 У проєкті був базовий `.editorconfig`. Його розширено й узгоджено з Prettier: tab/2 для коду та JSON, 2 пробіли для YAML (табуляції в YAML заборонені), окремі правила для Markdown (не обрізати пробіли в кінці рядка — це перенос рядка), Dockerfile, shell, `.properties` / `.puml`; згенеровані файли (`package-lock.json`, `CHANGELOG.md`) виключено.
