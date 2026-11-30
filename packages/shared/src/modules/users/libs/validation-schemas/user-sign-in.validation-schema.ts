@@ -24,9 +24,12 @@ const userSignIn = z
 			.regex(/^(?!.*[._]{2})[\w.]*(?=@)/, {
 				message: UserValidationMessage.EMAIL_INVALID_FORMAT,
 			})
-			.regex(/(?<=@)(?!.*[.-]{2})[\d.A-Za-z-]*/, {
-				message: UserValidationMessage.EMAIL_INVALID_FORMAT,
-			})
+			.refine(
+				(value) => !/[.-]{2}/.test(value.slice(value.lastIndexOf("@") + 1)),
+				{
+					message: UserValidationMessage.EMAIL_INVALID_FORMAT,
+				},
+			)
 			.regex(/^[^_][\w.]*(?=@)/, {
 				message: UserValidationMessage.EMAIL_INVALID_FORMAT,
 			})

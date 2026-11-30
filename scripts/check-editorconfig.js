@@ -77,7 +77,10 @@ const check = (content, config) => {
 	for (const [index, line] of lines.entries()) {
 		const lineNumber = index + 1;
 
-		if (config["trim_trailing_whitespace"] === true && /[\t ]+$/.test(line)) {
+		if (
+			config["trim_trailing_whitespace"] === true &&
+			(line.endsWith(" ") || line.endsWith("\t"))
+		) {
 			errors.push(`line ${String(lineNumber)}: trailing whitespace`);
 		}
 

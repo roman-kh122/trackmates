@@ -15,13 +15,13 @@
 	}
 }
 
-@media screen and (width <= 875) {
+@media screen and (width <= 875px) {
 	.list {
 		grid-template-columns: repeat(2, 1fr);
 	}
 }
 
-@media screen and (width <= 580) {
+@media screen and (width <= 580px) {
 	.list {
 		grid-template-columns: 1fr;
 	}

@@ -14,6 +14,10 @@ import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
+import { resolveSafePath } from "./libs/cli-arguments.js";
+
+const PROFILE_EXTENSIONS = [".cpuprofile", ".heapprofile"];
+
 type CallFrame = {
 	functionName: string;
 	lineNumber: number;
@@ -224,10 +228,16 @@ const main = async (): Promise<void> => {
 			top: { default: "25", type: "string" },
 		},
 	});
-	const [file] = positionals;
+	const [fileArgument] = positionals;
 
-	if (!file) {
+	if (!fileArgument) {
 		throw new Error("Usage: tsx scripts/analyze-profile.ts <profile-file>");
+	}
+
+	const file = resolveSafePath(fileArgument);
+
+	if (!PROFILE_EXTENSIONS.some((extension) => file.endsWith(extension))) {
+		throw new Error("Only .cpuprofile and .heapprofile files are supported");
 	}
 
 	const summary = await analyzeProfile(
@@ -237,7 +247,7 @@ const main = async (): Promise<void> => {
 	);
 
 	if (options.output) {
-		await writeFile(options.output, summary);
+		await writeFile(resolveSafePath(options.output), summary);
 	}
 
 	console.log(summary);

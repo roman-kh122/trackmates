@@ -100,3 +100,37 @@ describe("friendGetAllQuery validation schema", () => {
 		).toBe(false);
 	});
 });
+
+describe("ReDoS-safe validation rules", () => {
+	it("allows at most one hyphen and one apostrophe in names", () => {
+		expect(
+			userSignUp.safeParse({ ...validSignUp, lastName: "Smith-Jones" }).success,
+		).toBe(true);
+		expect(
+			userSignUp.safeParse({ ...validSignUp, lastName: "Smith-Jo-nes" })
+				.success,
+		).toBe(false);
+		expect(
+			userSignUp.safeParse({ ...validSignUp, lastName: "O'Neil" }).success,
+		).toBe(true);
+		expect(
+			userSignUp.safeParse({ ...validSignUp, lastName: "O'Ne'il" }).success,
+		).toBe(false);
+	});
+
+	it("rejects consecutive dots in the email domain", () => {
+		expect(
+			userSignUp.safeParse({ ...validSignUp, email: "john@trackmates..test" })
+				.success,
+		).toBe(false);
+	});
+
+	it("validates a long malicious name in linear time", () => {
+		const startedAt = performance.now();
+		userSignUp.safeParse({
+			...validSignUp,
+			firstName: `${"a".repeat(50_000)}-`,
+		});
+		expect(performance.now() - startedAt).toBeLessThan(200);
+	});
+});

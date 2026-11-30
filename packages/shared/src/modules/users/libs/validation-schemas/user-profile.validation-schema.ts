@@ -29,10 +29,10 @@ const userProfile = z.object<UserProfileRequestValidationDto>({
 		.regex(/^['A-Za-z-]*$/, {
 			message: UserValidationMessage.FIRST_NAME_INVALID_CHARACTERS,
 		})
-		.regex(/^[^-]*-?[^-]*$/, {
+		.regex(/^[^-]*(?:-[^-]*)?$/, {
 			message: UserValidationMessage.FIRST_NAME_INVALID_CHARACTERS,
 		})
-		.regex(/^[^']*'?[^']*$/, {
+		.regex(/^[^']*(?:'[^']*)?$/, {
 			message: UserValidationMessage.FIRST_NAME_INVALID_CHARACTERS,
 		})
 		.regex(/^(?!['-])(?!.*['-]$)['A-Za-z-]*$/, {
@@ -56,10 +56,10 @@ const userProfile = z.object<UserProfileRequestValidationDto>({
 		.regex(/^['A-Za-z-]*$/, {
 			message: UserValidationMessage.LAST_NAME_INVALID_CHARACTERS,
 		})
-		.regex(/^[^-]*-?[^-]*$/, {
+		.regex(/^[^-]*(?:-[^-]*)?$/, {
 			message: UserValidationMessage.LAST_NAME_INVALID_CHARACTERS,
 		})
-		.regex(/^[^']*'?[^']*$/, {
+		.regex(/^[^']*(?:'[^']*)?$/, {
 			message: UserValidationMessage.LAST_NAME_INVALID_CHARACTERS,
 		})
 		.regex(/^(?!['-])(?!.*['-]$)['A-Za-z-]*$/, {

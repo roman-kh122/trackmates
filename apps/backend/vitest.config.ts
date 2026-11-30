@@ -12,7 +12,8 @@ const config = defineConfig({
 			exclude: ["src/db/migrations/**", "src/**/*.test.ts"],
 			include: ["src/**/*.ts"],
 			provider: "v8",
-			reporter: ["text-summary", "lcov"],
+			// Paths in lcov.info relative to the repository root (as SonarQube expects).
+			reporter: ["text-summary", ["lcov", { projectRoot: "../.." }]],
 			reportsDirectory: "coverage",
 		},
 		environment: "node",

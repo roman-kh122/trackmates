@@ -21,6 +21,12 @@ import { mkdir, readdir, stat, unlink, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
+import {
+	getLocalUrl,
+	getSafeLabel,
+	resolveSafePath,
+} from "./libs/cli-arguments.js";
+
 type RuntimeSample = {
 	cpu: { totalPercent: number };
 	eventLoop: { delayP99Ms: number; utilization: number };
@@ -88,7 +94,9 @@ const { values: options } = parseArgs({
 	},
 });
 
-const baseUrl = options.url.replace(/\/$/, "");
+const baseUrl = getLocalUrl(options.url);
+const label = getSafeLabel(options.label);
+const outputDirectory = resolveSafePath(options.output);
 const password = process.env["LOAD_TEST_PASSWORD"] ?? DEFAULT_PASSWORD;
 const usersCount = Number(options.users);
 
@@ -396,7 +404,7 @@ const toMarkdown = (
 	meta: Record<string, number | string>,
 ): string => {
 	const header = [
-		`# Load test: ${options.label}`,
+		`# Load test: ${label}`,
 		"",
 		...Object.entries(meta).map(
 			([key, value]) => `- **${key}**: ${String(value)}`,
@@ -474,20 +482,17 @@ const main = async (): Promise<void> => {
 		testUsers: usersCount,
 	};
 
-	const outputDirectory = resolve(options.output);
 	await mkdir(outputDirectory, { recursive: true });
 	await writeFile(
-		join(outputDirectory, `${options.label}.json`),
+		join(outputDirectory, `${label}.json`),
 		JSON.stringify({ meta, results }, null, 2),
 	);
 	await writeFile(
-		join(outputDirectory, `${options.label}.md`),
+		join(outputDirectory, `${label}.md`),
 		toMarkdown(results, meta),
 	);
 
-	console.log(
-		`Results saved to ${join(outputDirectory, options.label)}.{json,md}`,
-	);
+	console.log(`Results saved to ${join(outputDirectory, label)}.{json,md}`);
 };
 
 await main();

@@ -24,10 +24,12 @@
  */
 import { type ChildProcess, fork, spawn } from "node:child_process";
 import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { analyzeProfile } from "./analyze-profile.js";
+import { getSafeLabel, resolveSafePath } from "./libs/cli-arguments.js";
 
 const { values: options } = parseArgs({
 	options: {
@@ -42,10 +44,14 @@ const { values: options } = parseArgs({
 });
 
 const mode = options.mode === "heap" ? "heap" : "cpu";
-const label =
+const label = getSafeLabel(
 	options.label ??
-	`${mode}-${options.tracing ? "tracing" : "plain"}-${Date.now().toString()}`;
-const outputDirectory = resolve(options.output);
+		`${mode}-${options.tracing ? "tracing" : "plain"}-${Date.now().toString()}`,
+);
+const outputDirectory = resolveSafePath(options.output);
+const port = String(Number.parseInt(options.port, 10));
+// tsx CLI is started with the current Node.js binary (no lookup of "npx" in PATH).
+const TSX_CLI = fileURLToPath(import.meta.resolve("tsx/cli"));
 const temporaryDirectory = join(outputDirectory, `.tmp-${label}`);
 const extension = mode === "cpu" ? ".cpuprofile" : ".heapprofile";
 
@@ -55,7 +61,7 @@ const MAX_HEALTH_ATTEMPTS = 240;
 const waitForServer = async (): Promise<void> => {
 	for (let attempt = 0; attempt < MAX_HEALTH_ATTEMPTS; attempt++) {
 		try {
-			const response = await fetch(`http://localhost:${options.port}/health`);
+			const response = await fetch(`http://localhost:${port}/health`);
 
 			if (response.ok) {
 				return;
@@ -81,12 +87,12 @@ const waitForExit = (child: ChildProcess): Promise<null | number> =>
 
 const runLoadTest = async (): Promise<void> => {
 	const loadTest = spawn(
-		"npx",
+		process.execPath,
 		[
-			"tsx",
+			TSX_CLI,
 			"scripts/load-test.ts",
 			"--url",
-			`http://localhost:${options.port}`,
+			`http://localhost:${port}`,
 			"--label",
 			`${label}-load`,
 			"--output",
@@ -97,7 +103,7 @@ const runLoadTest = async (): Promise<void> => {
 			"5",
 			...(options.scenarios ? ["--scenarios", options.scenarios] : []),
 		],
-		{ shell: true, stdio: "inherit" },
+		{ stdio: "inherit" },
 	);
 
 	const code = await waitForExit(loadTest);
@@ -120,7 +126,7 @@ const main = async (): Promise<void> => {
 			...process.env,
 			LOG_FORMAT: "json",
 			LOG_LEVEL: "warn",
-			PORT: options.port,
+			PORT: port,
 		},
 		execArgv: [
 			...profilerArguments,

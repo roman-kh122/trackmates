@@ -38,7 +38,8 @@ body {
 	overflow: hidden;
 }
 
-@-moz-document url-prefix() {
+/* Firefox only: Chromium uses the ::-webkit-scrollbar rules below. */
+@supports (-moz-appearance: none) {
 	* {
 		scrollbar-color: var(--color-text-100) var(--main-white);
 		scrollbar-width: thin;

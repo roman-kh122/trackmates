@@ -33,6 +33,7 @@ class Metrics {
 	private httpRequestDuration: Histogram<"method" | "route" | "status_code">;
 	private httpRequestsInFlight: Gauge;
 	private prefix: string;
+	private readonly scrapeGauges: Gauge[] = [];
 
 	public readonly registry: Registry;
 
@@ -125,7 +126,7 @@ class Metrics {
 		labelName: string;
 		name: string;
 	}): void {
-		new Gauge({
+		const gauge = new Gauge({
 			collect(): void {
 				for (const [label, value] of Object.entries(collect())) {
 					this.set({ [labelName]: label }, value);
@@ -136,6 +137,8 @@ class Metrics {
 			name: `${this.prefix}${name}`,
 			registers: [this.registry],
 		});
+
+		this.scrapeGauges.push(gauge);
 	}
 
 	public requestFinished(): void {

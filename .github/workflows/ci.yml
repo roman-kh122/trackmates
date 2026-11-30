@@ -35,9 +35,10 @@ jobs:
       postgres:
         image: postgres:18-alpine
         env:
+          # Throwaway database of the CI job: no password, connections only from the job.
           POSTGRES_USER: trackmates
-          POSTGRES_PASSWORD: trackmates
           POSTGRES_DB: trackmates
+          POSTGRES_HOST_AUTH_METHOD: trust
         ports:
           - 5432:5432
         options: >-
@@ -47,29 +48,25 @@ jobs:
           --health-retries 10
 
     env:
-      # Backend configuration for migrations and the smoke test (test values only).
+      # Backend configuration for migrations and the smoke test (test values only;
+      # secret-like values are generated per run in the "Generate test secrets" step).
       NODE_ENV: development
       PORT: 3001
       HOST: 127.0.0.1
-      DB_CONNECTION_STRING: postgres://trackmates:trackmates@localhost:5432/trackmates
+      DB_CONNECTION_STRING: postgres://trackmates@localhost:5432/trackmates
       DB_DIALECT: pg
       DB_POOL_MIN: 1
       DB_POOL_MAX: 5
       DB_SSL: false
-      SECRET_KEY: ci-secret-key
       TOKEN_ALGORITHM: HS256
       TOKEN_EXPIRES_IN: 24h
       UDEMY_CLIENT_ID: ci
-      UDEMY_CLIENT_SECRET: ci
       UDEMY_URL: https://www.udemy.com/api-2.0/courses/
-      OPENAI_API_KEY: ci
       OPENAI_MODEL: ci
       EDX_URL: https://courses.edx.org/
       UPDATE_PASSWORD_LINK: http://localhost:3000/update-password
-      UPDATE_PASSWORD_SECRET_KEY: ci-secret-key
       UPDATE_PASSWORD_TOKEN_ALGORITHM: HS256
       UPDATE_PASSWORD_TOKEN_EXPIRES_IN: 1h
-      STRIPE_SECRET_KEY: sk_test_ci
       OTEL_SDK_DISABLED: true
 
     steps:
@@ -83,7 +80,14 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Install scripts of dependencies are not executed (supply chain protection).
+        run: npm ci --ignore-scripts
+
+      - name: Generate test secrets
+        run: |
+          for name in SECRET_KEY UPDATE_PASSWORD_SECRET_KEY UDEMY_CLIENT_SECRET OPENAI_API_KEY STRIPE_SECRET_KEY; do
+            echo "$name=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          done
 
       - name: Check .editorconfig
         run: npm run check:editorconfig
