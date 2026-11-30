@@ -8,7 +8,7 @@
 - **target**: http://localhost:3101
 - **testUsers**: 30
 
-## Throughput and latency
+## Throughput and latenc
 
 | Scenario             | Type      | Req/s   | Latency avg, ms | p50 | p90 | p99 | max | Requests | Non-2xx | Errors |
 | -------------------- | --------- | ------- | --------------- | --- | --- | --- | --- | -------- | ------- | ------ |
