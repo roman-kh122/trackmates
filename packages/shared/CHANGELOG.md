@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.48.0](https://github.com/roman-kh122/trackmates/compare/shared-v1.47.0...shared-v1.48.0) (2026-11-30)
+
+
+### Features
+
+* lab 1 — observability, profiling, code analysis and CI ([c048bca](https://github.com/roman-kh122/trackmates/commit/c048bcaa052911496d0490f004624dff60ad6879))
+
 ## [1.47.0](https://github.com/BinaryStudioAcademy/bsa-winter-2023-2024-trackmates/compare/shared-v1.46.0...shared-v1.47.0) (2024-03-23)
 
 

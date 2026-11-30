@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.69.0](https://github.com/roman-kh122/trackmates/compare/frontend-v1.68.3...frontend-v1.69.0) (2026-11-30)
+
+
+### Features
+
+* lab 1 — observability, profiling, code analysis and CI ([c048bca](https://github.com/roman-kh122/trackmates/commit/c048bcaa052911496d0490f004624dff60ad6879))
+
 ## [1.68.3](https://github.com/BinaryStudioAcademy/bsa-winter-2023-2024-trackmates/compare/frontend-v1.68.2...frontend-v1.68.3) (2024-03-23)
 
 

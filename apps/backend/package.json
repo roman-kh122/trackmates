@@ -1,7 +1,7 @@
 {
 	"name": "@trackmates/backend",
 	"type": "module",
-	"version": "1.52.0",
+	"version": "1.53.0",
 	"engines": {
 		"node": ">=22.x.x",
 		"npm": ">=10.x.x"
