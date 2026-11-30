@@ -18,6 +18,7 @@
 		"migrate": "knex migrate:latest",
 		"start": "node --import ./src/instrumentation.js ./src/index.js",
 		"start:prof": "node build/src/index.js",
+		"start:prof:tracing": "node --import ./build/src/instrumentation.js build/src/index.js",
 		"load-test": "tsx scripts/load-test.ts",
 		"profile:cpu": "node --cpu-prof --cpu-prof-dir=profiles build/src/index.js",
 		"profile:heap-sampling": "node --heap-prof --heap-prof-dir=profiles build/src/index.js",
