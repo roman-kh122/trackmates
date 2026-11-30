@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { authForgotPassword } from "./auth/libs/validation-schemas/auth-forgot-password.validation-schema.js";
 import { chatIdParameter } from "./chats/libs/validation-schemas/chat-id-parameter.validation-schema.js";
 import { friendGetAllQuery } from "./friends/libs/validation-schemas/friend-get-all-query.validation-schema.js";
 import { userProfile } from "./users/libs/validation-schemas/user-profile.validation-schema.js";
 import { userSignUp } from "./users/libs/validation-schemas/user-sign-up.validation-schema.js";
+import { userSignIn } from "./users/libs/validation-schemas/user-sign-in.validation-schema.js";
 
 const validSignUp = {
 	email: "john.doe@trackmates.test",
@@ -132,5 +134,31 @@ describe("ReDoS-safe validation rules", () => {
 			firstName: `${"a".repeat(50_000)}-`,
 		});
 		expect(performance.now() - startedAt).toBeLessThan(200);
+	});
+});
+
+describe("email domain check in sign-in and forgot-password schemas", () => {
+	it("rejects consecutive dots or hyphens in the domain", () => {
+		expect(
+			userSignIn.safeParse({
+				email: "john@trackmates--x.test",
+				password: "Password123!",
+			}).success,
+		).toBe(false);
+		expect(
+			authForgotPassword.safeParse({ email: "john@trackmates..test" }).success,
+		).toBe(false);
+	});
+
+	it("accepts a valid email", () => {
+		expect(
+			userSignIn.safeParse({
+				email: "john@trackmates.test",
+				password: "Password123!",
+			}).success,
+		).toBe(true);
+		expect(
+			authForgotPassword.safeParse({ email: "john@trackmates.test" }).success,
+		).toBe(true);
 	});
 });
