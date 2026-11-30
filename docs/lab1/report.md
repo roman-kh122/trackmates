@@ -223,7 +223,7 @@
 
 Після виправлень (коміт `c9791d3`): **0 проблем**, Reliability / Security / Maintainability — A / A / A, Quality Gate — Passed, дублювання 3,6 %.
 
-Примітка: проєкт аналізується через Automatic Analysis SonarQube Cloud — він не імпортує покриття тестами. Щоб бачити покриття, потрібно вимкнути Automatic Analysis і задати секрет `SONAR_TOKEN` (тоді аналіз виконує крок CI з lcov-звітами).
+Після перемикання на аналіз у CI (коміт `38b32f6`, Automatic Analysis вимкнено) SonarQube Cloud імпортує покриття: загальне 5,0 %, нового коду 93,6 % (умова Quality Gate ≥ 80 % виконана). Dev-скрипти навантаження/профілювання виключені з покриття (`sonar.coverage.exclusions`), модуль перевірки їх аргументів покритий тестами.
 
 Вартість трейсингу на наповненій БД: [results/tracing-overhead-ab-seeded.md](results/tracing-overhead-ab-seeded.md) — authenticated-user −17 %, activities −7 %.
 
