@@ -142,7 +142,7 @@ SonarQube Cloud:
 3. My Account → Security → generate a token.
 4. GitHub repository → Settings → Secrets and variables → Actions:
    - secret `SONAR_TOKEN` — the token;
-   - variables `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY` — values from SonarQube Cloud.
+   - organization and project key are already set in `sonar-project.properties`.
 
 ## .editorconfig check
 

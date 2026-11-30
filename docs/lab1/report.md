@@ -202,7 +202,7 @@
 
 ## 5. Аналіз коду (SonarQube Cloud / SonarAnalyzer)
 
-- **SonarQube Cloud:** конфігурація в `sonar-project.properties`. Джерела — backend, frontend, shared; тести — `**/*.test.ts`; покриття — lcov із Vitest; міграції виключено з аналізу. У CI аналіз запускає `SonarSource/sonarqube-scan-action` після тестів, використовуючи артефакт покриття. Потрібні секрет `SONAR_TOKEN` і змінні `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY`.
+- **SonarQube Cloud:** конфігурація в `sonar-project.properties`. Джерела — backend, frontend, shared; тести — `**/*.test.ts`; покриття — lcov із Vitest; міграції виключено з аналізу. У CI аналіз запускає `SonarSource/sonarqube-scan-action` після тестів, використовуючи артефакт покриття. Потрібен секрет `SONAR_TOKEN` (організація й ключ проєкту — у `sonar-project.properties`).
 - **Локальний аналіз тими самими правилами SonarJS** (аналізатор, що використовує SonarQube для JS/TS) — разовий запуск через ESLint + `eslint-plugin-sonarjs` (сам ESLint надалі з проєкту прибрано). Повний звіт — у [results/sonar-local.md](results/sonar-local.md).
 
 Результат: проаналізовано 1121 файл, знайдено **51 зауваження**:
@@ -223,7 +223,7 @@
 
 Після виправлень (коміт `c9791d3`): **0 проблем**, Reliability / Security / Maintainability — A / A / A, Quality Gate — Passed, дублювання 3,6 %.
 
-Примітка: проєкт аналізується через Automatic Analysis SonarQube Cloud — він не імпортує покриття тестами. Щоб бачити покриття, потрібно вимкнути Automatic Analysis і задати `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` (тоді аналіз виконує крок CI з lcov-звітами).
+Примітка: проєкт аналізується через Automatic Analysis SonarQube Cloud — він не імпортує покриття тестами. Щоб бачити покриття, потрібно вимкнути Automatic Analysis і задати секрет `SONAR_TOKEN` (тоді аналіз виконує крок CI з lcov-звітами).
 
 Вартість трейсингу на наповненій БД: [results/tracing-overhead-ab-seeded.md](results/tracing-overhead-ab-seeded.md) — authenticated-user −17 %, activities −7 %.
 

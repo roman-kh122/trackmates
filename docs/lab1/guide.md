@@ -361,7 +361,7 @@ Docker-стек + бекенд на 3001 (будь-який режим). Grafana
 3. **My Account → Security** → згенерувати токен.
 4. GitHub → репозиторій → Settings → Secrets and variables → Actions:
    - **Secrets**: `SONAR_TOKEN` = токен;
-   - **Variables**: `SONAR_ORGANIZATION` = ключ організації, `SONAR_PROJECT_KEY` = ключ проєкту (видно в Information проєкту на SonarCloud).
+   - організація (`roman-kh122`) і ключ проєкту (`roman-kh122_trackmates`) уже прописані в `sonar-project.properties`, змінні не потрібні.
 5. GitHub → Actions → Continuous Integration → **Run workflow** (або будь-який push).
 
 ### Що скрінити

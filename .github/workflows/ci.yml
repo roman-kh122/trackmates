@@ -5,8 +5,7 @@ name: Continuous Integration
 #
 # Repository settings required for SonarQube Cloud:
 #   secrets.SONAR_TOKEN            – token from https://sonarcloud.io/account/security
-#   vars.SONAR_ORGANIZATION        – organization key
-#   vars.SONAR_PROJECT_KEY         – project key
+# (organization and project key are in sonar-project.properties)
 # Without SONAR_TOKEN the Sonar step is skipped (the rest of the pipeline still runs).
 
 on:
@@ -149,10 +148,6 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_HOST_URL: https://sonarcloud.io
-        with:
-          args: >
-            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
-            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
 
       - name: Sonar is not configured
         if: env.SONAR_TOKEN == ''
